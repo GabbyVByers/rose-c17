@@ -131,5 +131,7 @@ void          ROSE_MeshDestroy(ROSE_Mesh* mesh);
 void          ROSE_MeshUpdate(ROSE_Mesh* mesh, const ROSE_Vertex3D* vertices, unsigned count);
 void          ROSE_MeshDraw(ROSE_Mesh* mesh, ROSE_Vec3 position, float scale, ROSE_Quat orientation, ROSE_Color color, const ROSE_Texture* texture, ROSE_PRIMITIVE primitive, ROSE_Camera camera);
 
+// i probably do want to use draw info structs
+
 #endif /* ROSE_ROSE_HEADER_GUARD */
 
