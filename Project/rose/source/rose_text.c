@@ -81,7 +81,7 @@ void ROSE_TextUpdate(ROSE_Text* text, const char* format, ...)
 void ROSE_TextSize(const ROSE_Text* text, unsigned* width, unsigned* height)
 {
 	ROSE_CHECK_ALIVE(true);
-
+	
 	ROSE_ASSERT(text != NULL);
 	
 	if (width != NULL) {

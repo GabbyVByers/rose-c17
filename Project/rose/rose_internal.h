@@ -89,10 +89,18 @@ do { const int rose___status = (expr); if (rose___status != FONT_SUCCESS) {  \
 #define ROSE_VERTICES_PER_QUAD   6u
 #define ROSE_FONT_GLYPH_COUNT    256u
 #define ROSE_MOUSE_BUTTON_COUNT  (SDL_BUTTON_X2 + 1)
+#define ROSE_FPS_INTERVAL_NS     (SDL_NS_PER_SECOND / 2)
 
 ROSE_GLOBAL(bool, rose__alive)
 ROSE_GLOBAL(bool, rose__frame)
 ROSE_GLOBAL(bool, rose__minimized)
+
+ROSE_GLOBAL(uint64_t, rose__start_ticks)
+ROSE_GLOBAL(uint64_t, rose__frame_ticks)
+ROSE_GLOBAL(float, rose__frame_delta)
+ROSE_GLOBAL(uint64_t, rose__fps_ticks)
+ROSE_GLOBAL(unsigned, rose__fps_frames)
+ROSE_GLOBAL(float, rose__fps)
 
 ROSE_GLOBAL(bool, rose__key_pressed[SDL_SCANCODE_COUNT])
 ROSE_GLOBAL(bool, rose__key_released[SDL_SCANCODE_COUNT])

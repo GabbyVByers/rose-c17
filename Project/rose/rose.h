@@ -105,19 +105,17 @@ typedef struct ROSE_Camera {
 	ROSE_Quat orientation;
 } ROSE_Camera;
 
-void      ROSE_Init(const char* title, unsigned width, unsigned height);
-void      ROSE_Quit(void);
-void      ROSE_WindowVSync(bool vsync);
-bool      ROSE_WindowMinimized(void);
-bool      ROSE_WindowIsOpen(void);
+void ROSE_Init(const char* title, unsigned width, unsigned height);
+void ROSE_Quit(void);
 
-float     ROSE_WindowFPS(void);         // returns the current framerate, averaged over the last maybe ~0.5 seconds or over the last ~10 to ~20 frames.
-float     ROSE_FrameDelta(void);        // returns amount of time since last frame (units?).
-double    ROSE_Time(void);              // returns total time elapsed since ROSE_Init() was called (units?).
-int64_t   ROSE__Ticks();                // something like this (in internal.h/.c) might be useful (number of ticks since ROSE_Init() called?)
-
-void      ROSE_FrameClear(ROSE_Color color);
-void      ROSE_FrameRender(void);
+void   ROSE_WindowVSync(bool vsync);
+bool   ROSE_WindowMinimized(void);
+bool   ROSE_WindowIsOpen(void);
+float  ROSE_WindowFPS(void);
+float  ROSE_FrameDelta(void);
+double ROSE_Time(void);
+void   ROSE_FrameClear(ROSE_Color color);
+void   ROSE_FrameRender(void);
 
 bool      ROSE_MousePressing(ROSE_MouseButton button);
 bool      ROSE_MousePressed(ROSE_MouseButton button);

@@ -48,7 +48,7 @@ void ROSE_SpriteDestroy(ROSE_Sprite* sprite)
 void ROSE_SpriteRegion(ROSE_Sprite* sprite, const unsigned xpos, const unsigned ypos, const unsigned width, const unsigned height)
 {
 	ROSE_CHECK_ALIVE(true);
-
+	
 	ROSE_ASSERT(sprite != NULL);
 	
 	ROSE_ASSERT(width != 0 && width <= sprite->texture_width);
@@ -75,7 +75,7 @@ void ROSE_SpriteDraw(const ROSE_Sprite* sprite, const ROSE_Draw2D draw)
 	const ROSE_Color color = draw.color;
 	const ROSE_Vec2 position = draw.position;
 	const float scale = draw.scale;
-
+	
 	const ROSE_DrawUniforms uniforms = {
 		.tint = { color.r, color.g, color.b, color.a },
 		.uv_rect = {

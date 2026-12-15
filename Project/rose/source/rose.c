@@ -61,6 +61,10 @@ void ROSE_Init(const char* title, unsigned width, unsigned height)
 	rose__quad_buffer = ROSE__VertexBufferCreate(ROSE_VERTICES_PER_QUAD);
 	ROSE__VertexBufferUpload(rose__quad_buffer, quad, ROSE_VERTICES_PER_QUAD);
 	
+	rose__start_ticks = SDL_GetTicksNS();
+	rose__frame_ticks = rose__start_ticks;
+	rose__fps_ticks = rose__start_ticks;
+	
 	rose__alive = true;
 }
 
@@ -107,14 +111,21 @@ void ROSE_Quit(void)
 	rose__upload_buffer = NULL;
 	rose__upload_capacity = 0;
 	rose__minimized = false;
-
+	
 	memset(rose__key_pressed, 0, sizeof(rose__key_pressed));
 	memset(rose__key_released, 0, sizeof(rose__key_released));
 	memset(rose__mouse_pressed, 0, sizeof(rose__mouse_pressed));
 	memset(rose__mouse_released, 0, sizeof(rose__mouse_released));
 	rose__mouse_scroll = 0.0f;
 	rose__mouse_velocity = ROSE_VEC2_ZERO;
-
+	
+	rose__start_ticks = 0;
+	rose__frame_ticks = 0;
+	rose__frame_delta = 0.0f;
+	rose__fps_ticks = 0;
+	rose__fps_frames = 0;
+	rose__fps = 0.0f;
+	
 	rose__alive = false;
 }
 
@@ -122,7 +133,7 @@ void ROSE_WindowVSync(bool vsync)
 {
 	ROSE_CHECK_ALIVE(true);
 	ROSE_CHECK_FRAME(false);
-
+	
 	SDL_GPUPresentMode mode = SDL_GPU_PRESENTMODE_VSYNC;
 	
 	if (!vsync) {
@@ -139,7 +150,6 @@ void ROSE_WindowVSync(bool vsync)
 bool ROSE_WindowMinimized(void)
 {
 	ROSE_CHECK_ALIVE(true);
-	
 	return rose__minimized;
 }
 
@@ -147,17 +157,28 @@ bool ROSE_WindowIsOpen(void)
 {
 	ROSE_CHECK_ALIVE(true);
 	ROSE_CHECK_FRAME(false);
-
+	
+	const uint64_t ticks = SDL_GetTicksNS();
+	rose__frame_delta = (float)((double)(ticks - rose__frame_ticks) / (double)SDL_NS_PER_SECOND);
+	rose__frame_ticks = ticks;
+	rose__fps_frames++;
+	
+	if (ticks - rose__fps_ticks >= ROSE_FPS_INTERVAL_NS) {
+		rose__fps = (float)((double)rose__fps_frames * (double)SDL_NS_PER_SECOND / (double)(ticks - rose__fps_ticks));
+		rose__fps_ticks = ticks;
+		rose__fps_frames = 0;
+	}
+	
 	memset(rose__key_pressed, 0, sizeof(rose__key_pressed));
 	memset(rose__key_released, 0, sizeof(rose__key_released));
 	memset(rose__mouse_pressed, 0, sizeof(rose__mouse_pressed));
 	memset(rose__mouse_released, 0, sizeof(rose__mouse_released));
 	rose__mouse_scroll = 0.0f;
 	rose__mouse_velocity = ROSE_VEC2_ZERO;
-
+	
 	bool open = true;
 	SDL_Event event;
-
+	
 	while (SDL_PollEvent(&event)) {
 		switch (event.type) {
 			case (SDL_EVENT_QUIT):
@@ -202,6 +223,24 @@ bool ROSE_WindowIsOpen(void)
 	rose__minimized = (SDL_GetWindowFlags(rose__window) & SDL_WINDOW_MINIMIZED) != 0;
 	
 	return open;
+}
+
+float ROSE_WindowFPS(void)
+{
+	ROSE_CHECK_ALIVE(true);
+	return rose__fps;
+}
+
+float ROSE_FrameDelta(void)
+{
+	ROSE_CHECK_ALIVE(true);
+	return rose__frame_delta;
+}
+
+double ROSE_Time(void)
+{
+	ROSE_CHECK_ALIVE(true);
+	return (double)(SDL_GetTicksNS() - rose__start_ticks) / (double)SDL_NS_PER_SECOND;
 }
 
 void ROSE_FrameClear(ROSE_Color color)
