@@ -126,6 +126,11 @@ ROSE_GLOBAL(uint32_t, rose__swapchain_width)
 ROSE_GLOBAL(uint32_t, rose__swapchain_height)
 ROSE_GLOBAL(SDL_GPURenderPass*, rose__render_pass)
 
+ROSE_GLOBAL(SDL_GPUTexture*, rose__depth_texture)
+ROSE_GLOBAL(SDL_GPUTextureFormat, rose__depth_format)
+ROSE_GLOBAL(uint32_t, rose__depth_width)
+ROSE_GLOBAL(uint32_t, rose__depth_height)
+
 ROSE_GLOBAL(SDL_GPUGraphicsPipeline*, rose__pipelines[ROSE_PRIMITIVE_COUNT])
 ROSE_GLOBAL(SDL_GPUGraphicsPipeline*, rose__bound_pipeline)
 ROSE_GLOBAL(SDL_GPUSampler*, rose__nearest_sampler)
@@ -210,8 +215,8 @@ typedef struct ROSE_Text {
 } ROSE_Text;
 
 SDL_GPUTexture* ROSE__TextureCreate(const uint32_t* pixels, unsigned width, unsigned height);
-SDL_GPUBuffer*  ROSE__VertexBufferCreate(unsigned capacity);
-void            ROSE__VertexBufferUpload(SDL_GPUBuffer* buffer, const ROSE_Vertex2D* vertices, unsigned count);
+SDL_GPUBuffer*  ROSE__VertexBufferCreate(uint32_t size);
+void            ROSE__VertexBufferUpload(SDL_GPUBuffer* buffer, const void* data, uint32_t size);
 void            ROSE__ShaderLoad(const char* path, const uint8_t** out_code, size_t* out_size);
 SDL_GPUShader*  ROSE__ShaderCreate(const uint8_t* code, size_t size, SDL_GPUShaderStage stage, uint32_t num_samplers, uint32_t uniform_count);
 void            ROSE__PipelinesCreate(void);

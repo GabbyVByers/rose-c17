@@ -12,16 +12,19 @@ ROSE_Shape* ROSE_ShapeCreate(const ROSE_Vertex2D* vertices, const unsigned count
 	
 	ROSE_ASSERT(vertices != NULL);
 	ROSE_ASSERT(count != 0);
+	ROSE_ASSERT(count <= UINT32_MAX / sizeof(ROSE_Vertex2D));
+	
+	const uint32_t size = (uint32_t)(count * sizeof(ROSE_Vertex2D));
 	
 	ROSE_Shape* shape = malloc(sizeof(ROSE_Shape));
 	ROSE_ASSERT(shape != NULL);
 	
 	*shape = (ROSE_Shape){
-		.buffer = ROSE__VertexBufferCreate(count),
+		.buffer = ROSE__VertexBufferCreate(size),
 		.count = count,
 	};
 	
-	ROSE__VertexBufferUpload(shape->buffer, vertices, count);
+	ROSE__VertexBufferUpload(shape->buffer, vertices, size);
 	
 	rose__shape_count++;
 	

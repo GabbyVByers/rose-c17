@@ -259,17 +259,18 @@ static void rose__text_build(ROSE_Text* text, const char* format, va_list args)
 	
 	if (count > text->capacity) {
 		const unsigned capacity = (count > text->capacity * 2) ? count : text->capacity * 2;
+		ROSE_ASSERT(capacity <= UINT32_MAX / sizeof(ROSE_Vertex2D));
 		
 		if (text->buffer != NULL) {
 			SDL_ReleaseGPUBuffer(rose__device, text->buffer);
 		}
 		
-		text->buffer = ROSE__VertexBufferCreate(capacity);
+		text->buffer = ROSE__VertexBufferCreate((uint32_t)(capacity * sizeof(ROSE_Vertex2D)));
 		text->capacity = capacity;
 	}
 	
 	if (count != 0) {
-		ROSE__VertexBufferUpload(text->buffer, vertices, count);
+		ROSE__VertexBufferUpload(text->buffer, vertices, (uint32_t)(count * sizeof(ROSE_Vertex2D)));
 	}
 	
 	text->count = count;

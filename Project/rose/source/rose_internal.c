@@ -63,14 +63,13 @@ SDL_GPUTexture* ROSE__TextureCreate(const uint32_t* pixels, const unsigned width
 	return texture;
 }
 
-SDL_GPUBuffer* ROSE__VertexBufferCreate(const unsigned capacity)
+SDL_GPUBuffer* ROSE__VertexBufferCreate(const uint32_t size)
 {
-	ROSE_ASSERT(capacity != 0);
-	ROSE_ASSERT(capacity <= UINT32_MAX / sizeof(ROSE_Vertex2D));
+	ROSE_ASSERT(size != 0);
 	
 	const SDL_GPUBufferCreateInfo buffer_info = {
 		.usage = SDL_GPU_BUFFERUSAGE_VERTEX,
-		.size = (uint32_t)(capacity * sizeof(ROSE_Vertex2D)),
+		.size = size,
 	};
 	
 	SDL_GPUBuffer* buffer;
@@ -79,14 +78,11 @@ SDL_GPUBuffer* ROSE__VertexBufferCreate(const unsigned capacity)
 	return buffer;
 }
 
-void ROSE__VertexBufferUpload(SDL_GPUBuffer* buffer, const ROSE_Vertex2D* vertices, const unsigned count)
+void ROSE__VertexBufferUpload(SDL_GPUBuffer* buffer, const void* data, const uint32_t size)
 {
 	ROSE_ASSERT(buffer != NULL);
-	ROSE_ASSERT(vertices != NULL);
-	ROSE_ASSERT(count != 0);
-	ROSE_ASSERT(count <= UINT32_MAX / sizeof(ROSE_Vertex2D));
-	
-	const uint32_t size = (uint32_t)(count * sizeof(ROSE_Vertex2D));
+	ROSE_ASSERT(data != NULL);
+	ROSE_ASSERT(size != 0);
 	
 	if (size > rose__upload_capacity) {
 		const uint32_t doubled = (rose__upload_capacity <= UINT32_MAX / 2) ? rose__upload_capacity * 2 : UINT32_MAX;
@@ -96,7 +92,7 @@ void ROSE__VertexBufferUpload(SDL_GPUBuffer* buffer, const ROSE_Vertex2D* vertic
 		rose__upload_capacity = capacity;
 	}
 	
-	rose__transfer_write(rose__upload_buffer, vertices, size, true);
+	rose__transfer_write(rose__upload_buffer, data, size, true);
 	
 	const SDL_GPUTransferBufferLocation source = {
 		.transfer_buffer = rose__upload_buffer,
@@ -217,6 +213,8 @@ void ROSE__PipelinesCreate(void)
 		.target_info = {
 			.color_target_descriptions = &color_target,
 			.num_color_targets = 1,
+			.depth_stencil_format = rose__depth_format,
+			.has_depth_stencil_target = true,
 		},
 	};
 	

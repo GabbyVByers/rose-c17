@@ -33,6 +33,20 @@ void ROSE_Init(const char* title, unsigned width, unsigned height)
 	SDL_CHECK(rose__device = SDL_CreateGPUDevice(SDL_GPU_SHADERFORMAT_SPIRV, debug_mode, NULL));
 	SDL_CHECK(SDL_ClaimWindowForGPUDevice(rose__device, rose__window));
 	
+	const SDL_GPUTextureFormat depth_formats[] = {
+		SDL_GPU_TEXTUREFORMAT_D32_FLOAT,
+		SDL_GPU_TEXTUREFORMAT_D24_UNORM,
+	};
+	
+	rose__depth_format = SDL_GPU_TEXTUREFORMAT_D16_UNORM;
+	
+	for (unsigned i = 0; i < SDL_arraysize(depth_formats); i++) {
+		if (SDL_GPUTextureSupportsFormat(rose__device, depth_formats[i], SDL_GPU_TEXTURETYPE_2D, SDL_GPU_TEXTUREUSAGE_DEPTH_STENCIL_TARGET)) {
+			rose__depth_format = depth_formats[i];
+			break;
+		}
+	}
+	
 	ROSE__PipelinesCreate();
 	
 	SDL_GPUSamplerCreateInfo sampler_info = {
@@ -63,8 +77,8 @@ void ROSE_Init(const char* title, unsigned width, unsigned height)
 		{ .position = { 0.0f, 1.0f }, .texcoords = { 0.0f, 1.0f }, .color = { 1.0f, 1.0f, 1.0f, 1.0f } },
 	};
 	
-	rose__quad_buffer = ROSE__VertexBufferCreate(ROSE_VERTICES_PER_QUAD);
-	ROSE__VertexBufferUpload(rose__quad_buffer, quad, ROSE_VERTICES_PER_QUAD);
+	rose__quad_buffer = ROSE__VertexBufferCreate((uint32_t)sizeof(quad));
+	ROSE__VertexBufferUpload(rose__quad_buffer, quad, (uint32_t)sizeof(quad));
 	
 	rose__start_ticks = SDL_GetTicksNS();
 	rose__frame_ticks = rose__start_ticks;
@@ -85,6 +99,11 @@ void ROSE_Quit(void)
 	ROSE_ASSERT(rose__text_count == 0);
 	
 	SDL_CHECK(SDL_WaitForGPUIdle(rose__device));
+	
+	if (rose__depth_texture != NULL) {
+		SDL_ReleaseGPUTexture(rose__device, rose__depth_texture);
+	}
+	
 	SDL_ReleaseGPUTransferBuffer(rose__device, rose__upload_buffer);
 	SDL_ReleaseGPUBuffer(rose__device, rose__quad_buffer);
 	SDL_ReleaseGPUTexture(rose__device, rose__white_texture);
@@ -108,6 +127,12 @@ void ROSE_Quit(void)
 	rose__swapchain_width = 0;
 	rose__swapchain_height = 0;
 	rose__render_pass = NULL;
+	
+	rose__depth_texture = NULL;
+	rose__depth_format = SDL_GPU_TEXTUREFORMAT_INVALID;
+	rose__depth_width = 0;
+	rose__depth_height = 0;
+	
 	rose__bound_pipeline = NULL;
 	rose__nearest_sampler = NULL;
 	rose__linear_sampler = NULL;
@@ -261,6 +286,41 @@ void ROSE_FrameClear(ROSE_Color color)
 	SDL_CHECK(SDL_WaitAndAcquireGPUSwapchainTexture(rose__command_buffer, rose__window, &rose__swapchain_texture, &rose__swapchain_width, &rose__swapchain_height));
 	
 	if (rose__swapchain_texture != NULL) {
+		const bool resized =
+			rose__depth_texture == NULL ||
+			(rose__depth_width != rose__swapchain_width) ||
+			(rose__depth_height != rose__swapchain_height);
+		
+		if (resized) {
+			if (rose__depth_texture != NULL) {
+				SDL_ReleaseGPUTexture(rose__device, rose__depth_texture);
+			}
+			
+			const SDL_GPUTextureCreateInfo depth_info = {
+				.type = SDL_GPU_TEXTURETYPE_2D,
+				.format = rose__depth_format,
+				.usage = SDL_GPU_TEXTUREUSAGE_DEPTH_STENCIL_TARGET,
+				.width = rose__swapchain_width,
+				.height = rose__swapchain_height,
+				.layer_count_or_depth = 1,
+				.num_levels = 1,
+			};
+			
+			SDL_CHECK(rose__depth_texture = SDL_CreateGPUTexture(rose__device, &depth_info));
+			rose__depth_width = rose__swapchain_width;
+			rose__depth_height = rose__swapchain_height;
+		}
+		
+		const SDL_GPUDepthStencilTargetInfo depth_target = {
+			.texture = rose__depth_texture,
+			.clear_depth = 1.0f,
+			.load_op = SDL_GPU_LOADOP_CLEAR,
+			.store_op = SDL_GPU_STOREOP_DONT_CARE,
+			.stencil_load_op = SDL_GPU_LOADOP_DONT_CARE,
+			.stencil_store_op = SDL_GPU_STOREOP_DONT_CARE,
+			.cycle = true,
+		};
+		
 		const SDL_GPUColorTargetInfo target = {
 			.texture = rose__swapchain_texture,
 			.clear_color = {
@@ -273,7 +333,7 @@ void ROSE_FrameClear(ROSE_Color color)
 			.store_op = SDL_GPU_STOREOP_STORE,
 		};
 		
-		SDL_CHECK(rose__render_pass = SDL_BeginGPURenderPass(rose__command_buffer, &target, 1, NULL));
+		SDL_CHECK(rose__render_pass = SDL_BeginGPURenderPass(rose__command_buffer, &target, 1, &depth_target));
 	}
 	
 	rose__frame = true;
