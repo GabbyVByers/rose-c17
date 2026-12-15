@@ -164,7 +164,7 @@ void          ROSE_TextDraw(const ROSE_Text* text, ROSE_Draw2D draw);
 ROSE_Mesh*    ROSE_MeshCreate(const ROSE_Vertex3D* vertices, unsigned count);
 void          ROSE_MeshDestroy(ROSE_Mesh* mesh);
 void          ROSE_MeshUpdate(ROSE_Mesh* mesh, const ROSE_Vertex3D* vertices, unsigned count);
-void          ROSE_MeshDraw(ROSE_Mesh* mesh, ROSE_Draw2D draw, ROSE_Camera camera);
+void          ROSE_MeshDraw(const ROSE_Mesh* mesh, ROSE_Draw3D draw, ROSE_Camera camera);
 
 #endif /* ROSE_ROSE_HEADER_GUARD */
 

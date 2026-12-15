@@ -97,6 +97,7 @@ void ROSE_Quit(void)
 	ROSE_ASSERT(rose__sprite_count == 0);
 	ROSE_ASSERT(rose__font_count == 0);
 	ROSE_ASSERT(rose__text_count == 0);
+	ROSE_ASSERT(rose__mesh_count == 0);
 	
 	SDL_CHECK(SDL_WaitForGPUIdle(rose__device));
 	

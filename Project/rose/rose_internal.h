@@ -146,6 +146,7 @@ ROSE_GLOBAL(unsigned, rose__shape_count)
 ROSE_GLOBAL(unsigned, rose__sprite_count)
 ROSE_GLOBAL(unsigned, rose__font_count)
 ROSE_GLOBAL(unsigned, rose__text_count)
+ROSE_GLOBAL(unsigned, rose__mesh_count)
 
 typedef struct ROSE_DrawUniforms {
 	float tint[4];
@@ -219,6 +220,12 @@ typedef struct ROSE_Text {
 	unsigned width;
 	unsigned height;
 } ROSE_Text;
+
+typedef struct ROSE_Mesh {
+	unsigned count;
+	unsigned capacity;
+	SDL_GPUBuffer* buffer;
+} ROSE_Mesh;
 
 SDL_GPUTexture* ROSE__TextureCreate(const uint32_t* pixels, unsigned width, unsigned height);
 SDL_GPUBuffer*  ROSE__VertexBufferCreate(uint32_t size);
