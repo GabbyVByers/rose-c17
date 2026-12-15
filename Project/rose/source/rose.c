@@ -23,17 +23,22 @@ void ROSE_Init(const char* title, unsigned width, unsigned height)
 	const bool debug_mode = false;
 	#endif
 	
+	const unsigned min = ROSE_MIN_SCREEN_WIDTH;
+	width  = (width  < min) ? (min) : (width);
+	height = (height < min) ? (min) : (height);
+	
 	SDL_CHECK(SDL_Init(SDL_INIT_VIDEO));
-	SDL_CHECK(rose__window = SDL_CreateWindow(title, (int)width, (int)height, 0));
+	SDL_CHECK(rose__window = SDL_CreateWindow(title, (int)width, (int)height, SDL_WINDOW_RESIZABLE));
+	SDL_CHECK(SDL_SetWindowMinimumSize(rose__window, (int)min, (int)min));
 	SDL_CHECK(rose__device = SDL_CreateGPUDevice(SDL_GPU_SHADERFORMAT_SPIRV, debug_mode, NULL));
 	SDL_CHECK(SDL_ClaimWindowForGPUDevice(rose__device, rose__window));
 	
 	ROSE__PipelinesCreate();
 	
 	SDL_GPUSamplerCreateInfo sampler_info = {
-		.min_filter = SDL_GPU_FILTER_NEAREST,
-		.mag_filter = SDL_GPU_FILTER_NEAREST,
-		.mipmap_mode = SDL_GPU_SAMPLERMIPMAPMODE_NEAREST,
+		.min_filter     = SDL_GPU_FILTER_NEAREST,
+		.mag_filter     = SDL_GPU_FILTER_NEAREST,
+		.mipmap_mode    = SDL_GPU_SAMPLERMIPMAPMODE_NEAREST,
 		.address_mode_u = SDL_GPU_SAMPLERADDRESSMODE_CLAMP_TO_EDGE,
 		.address_mode_v = SDL_GPU_SAMPLERADDRESSMODE_CLAMP_TO_EDGE,
 		.address_mode_w = SDL_GPU_SAMPLERADDRESSMODE_CLAMP_TO_EDGE,

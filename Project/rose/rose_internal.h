@@ -80,6 +80,14 @@ do { const int rose___status = (expr); if (rose___status != FONT_SUCCESS) {  \
 	exit(EXIT_FAILURE);                                                      \
 }} while (0)
 
+#ifdef min
+#undef min
+#endif
+
+#ifdef max
+#undef max
+#endif
+
 #ifdef ROSE_DEFINE_GLOBALS
 #define ROSE_GLOBAL(type, name) type name = { 0 };
 #else
@@ -90,6 +98,7 @@ do { const int rose___status = (expr); if (rose___status != FONT_SUCCESS) {  \
 #define ROSE_FONT_GLYPH_COUNT    256u
 #define ROSE_MOUSE_BUTTON_COUNT  (SDL_BUTTON_X2 + 1)
 #define ROSE_FPS_INTERVAL_NS     (SDL_NS_PER_SECOND / 2)
+#define ROSE_MIN_SCREEN_WIDTH    32u
 
 ROSE_GLOBAL(bool, rose__alive)
 ROSE_GLOBAL(bool, rose__frame)
