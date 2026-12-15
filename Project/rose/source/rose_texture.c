@@ -5,10 +5,6 @@
 
 #include "rose_internal.h"
 
-/*
- *   API
- */
-
 ROSE_Texture* ROSE_TextureCreate(const ROSE_Image* image)
 {
 	ROSE_CHECK_ALIVE(true);

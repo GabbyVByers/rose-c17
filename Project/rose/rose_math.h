@@ -22,29 +22,33 @@ typedef struct ROSE_Matrix {
 	float m[16];
 } ROSE_Matrix;
 
-#define ROSE_VEC2_ZERO ((ROSE_Vec2) {  0.0f,  0.0f })
-#define ROSE_VEC2_XPOS ((ROSE_Vec2) {  1.0f,  0.0f })
-#define ROSE_VEC2_XNEG ((ROSE_Vec2) { -1.0f,  0.0f })
-#define ROSE_VEC2_YPOS ((ROSE_Vec2) {  0.0f,  1.0f })
-#define ROSE_VEC2_YNEG ((ROSE_Vec2) {  0.0f, -1.0f })
+#define ROSE_VEC2_ZERO ((ROSE_Vec2) { .x =  0.0f, .y =  0.0f })
+#define ROSE_VEC2_XPOS ((ROSE_Vec2) { .x =  1.0f, .y =  0.0f })
+#define ROSE_VEC2_XNEG ((ROSE_Vec2) { .x = -1.0f, .y =  0.0f })
+#define ROSE_VEC2_YPOS ((ROSE_Vec2) { .x =  0.0f, .y =  1.0f })
+#define ROSE_VEC2_YNEG ((ROSE_Vec2) { .x =  0.0f, .y = -1.0f })
 
-#define ROSE_VEC3_ZERO ((ROSE_Vec3) {  0.0f,  0.0f,  0.0f })
-#define ROSE_VEC3_XPOS ((ROSE_Vec3) {  1.0f,  0.0f,  0.0f })
-#define ROSE_VEC3_XNEG ((ROSE_Vec3) { -1.0f,  0.0f,  0.0f })
-#define ROSE_VEC3_YPOS ((ROSE_Vec3) {  0.0f,  1.0f,  0.0f })
-#define ROSE_VEC3_YNEG ((ROSE_Vec3) {  0.0f, -1.0f,  0.0f })
-#define ROSE_VEC3_ZPOS ((ROSE_Vec3) {  0.0f,  0.0f,  1.0f })
-#define ROSE_VEC3_ZNEG ((ROSE_Vec3) {  0.0f,  0.0f, -1.0f })
+#define ROSE_VEC3_ZERO ((ROSE_Vec3) { .x =  0.0f, .y =  0.0f, .z =  0.0f })
+#define ROSE_VEC3_XPOS ((ROSE_Vec3) { .x =  1.0f, .y =  0.0f, .z =  0.0f })
+#define ROSE_VEC3_XNEG ((ROSE_Vec3) { .x = -1.0f, .y =  0.0f, .z =  0.0f })
+#define ROSE_VEC3_YPOS ((ROSE_Vec3) { .x =  0.0f, .y =  1.0f, .z =  0.0f })
+#define ROSE_VEC3_YNEG ((ROSE_Vec3) { .x =  0.0f, .y = -1.0f, .z =  0.0f })
+#define ROSE_VEC3_ZPOS ((ROSE_Vec3) { .x =  0.0f, .y =  0.0f, .z =  1.0f })
+#define ROSE_VEC3_ZNEG ((ROSE_Vec3) { .x =  0.0f, .y =  0.0f, .z = -1.0f })
 
-#define ROSE_QUAT_IDENTITY \
-((ROSE_Quat) { 1.0f, 0.0f, 0.0f, 0.0f })
+#define ROSE_QUAT_IDENTITY    \
+((ROSE_Quat) {                \
+.w = 1.0f,                    \
+.x = 0.0f,                    \
+.y = 0.0f,                    \
+.z = 0.0f })
 
-#define ROSE_MATRIX_IDENTITY \
-((ROSE_Matrix) {{            \
-	1.0f, 0.0f, 0.0f, 0.0f,  \
-	0.0f, 1.0f, 0.0f, 0.0f,  \
-	0.0f, 0.0f, 1.0f, 0.0f,  \
-	0.0f, 0.0f, 0.0f, 1.0f   \
+#define ROSE_MATRIX_IDENTITY  \
+((ROSE_Matrix) {{             \
+	1.0f, 0.0f, 0.0f, 0.0f,   \
+	0.0f, 1.0f, 0.0f, 0.0f,   \
+	0.0f, 0.0f, 1.0f, 0.0f,   \
+	0.0f, 0.0f, 0.0f, 1.0f    \
 }})
 
 float ROSE_Clamp(float value, float min, float max);

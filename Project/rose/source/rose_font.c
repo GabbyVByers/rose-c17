@@ -14,10 +14,6 @@
 
 static bool rose__codepoint_baked(unsigned);
 
-/*
- *   API
- */
-
 ROSE_Font* ROSE_FontCreate(const char* path, const unsigned size)
 {
 	ROSE_CHECK_ALIVE(true);
@@ -199,10 +195,6 @@ void ROSE_FontDestroy(ROSE_Font* font)
 	
 	rose__font_count--;
 }
-
-/*
- *   Internal
- */
 
 static bool rose__codepoint_baked(const unsigned codepoint)
 {

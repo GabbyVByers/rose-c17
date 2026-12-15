@@ -15,10 +15,6 @@
 static uint32_t rose__next_character(const char**);
 static void     rose__text_build(ROSE_Text*, const char*, va_list);
 
-/*
- *   API
- */
-
 ROSE_Text* ROSE_TextCreate(ROSE_Font* font, const char* format, ...)
 {
 	ROSE_CHECK_ALIVE(true);
@@ -117,10 +113,6 @@ void ROSE_TextDraw(const ROSE_Text* text, const ROSE_Draw2D draw)
 	
 	ROSE__Draw(text->buffer, text->count, ROSE_TRIANGLES, text->font->atlas.handle, rose__linear_sampler, uniforms);
 }
-
-/*
- *   Internal
- */
 
 static uint32_t rose__next_character(const char** string)
 {

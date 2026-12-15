@@ -98,7 +98,7 @@ do { const int rose___status = (expr); if (rose___status != FONT_SUCCESS) {  \
 #define ROSE_FONT_GLYPH_COUNT    256u
 #define ROSE_MOUSE_BUTTON_COUNT  (SDL_BUTTON_X2 + 1)
 #define ROSE_FPS_INTERVAL_NS     (SDL_NS_PER_SECOND / 2)
-#define ROSE_MIN_SCREEN_WIDTH    32u
+#define ROSE_MIN_SCREEN_SIZE     32u
 
 ROSE_GLOBAL(bool, rose__alive)
 ROSE_GLOBAL(bool, rose__frame)

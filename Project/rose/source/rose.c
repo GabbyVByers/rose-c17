@@ -5,10 +5,6 @@
 
 #include "rose_internal.h"
 
-/*
- *   API
- */
-
 void ROSE_Init(const char* title, unsigned width, unsigned height)
 {
 	ROSE_CHECK_ALIVE(false);
@@ -23,7 +19,7 @@ void ROSE_Init(const char* title, unsigned width, unsigned height)
 	const bool debug_mode = false;
 	#endif
 	
-	const unsigned min = ROSE_MIN_SCREEN_WIDTH;
+	const unsigned min = ROSE_MIN_SCREEN_SIZE;
 	width  = (width  < min) ? (min) : (width);
 	height = (height < min) ? (min) : (height);
 	
@@ -162,6 +158,11 @@ void ROSE_Quit(void)
 	rose__alive = false;
 }
 
+void ROSE_Free(void* pointer)
+{
+	free(pointer);
+}
+
 void ROSE_WindowVSync(bool vsync)
 {
 	ROSE_CHECK_ALIVE(true);
@@ -183,6 +184,7 @@ void ROSE_WindowVSync(bool vsync)
 bool ROSE_WindowMinimized(void)
 {
 	ROSE_CHECK_ALIVE(true);
+	
 	return rose__minimized;
 }
 
@@ -219,32 +221,32 @@ bool ROSE_WindowIsOpen(void)
 				open = false;
 				break;
 			}
-			case SDL_EVENT_KEY_DOWN: {
+			case (SDL_EVENT_KEY_DOWN): {
 				if (!event.key.repeat && event.key.scancode < SDL_SCANCODE_COUNT) {
 					rose__key_pressed[event.key.scancode] = true;
 				} break;
 			}
-			case SDL_EVENT_KEY_UP: {
+			case (SDL_EVENT_KEY_UP): {
 				if (event.key.scancode < SDL_SCANCODE_COUNT) {
 					rose__key_released[event.key.scancode] = true;
 				} break;
 			}
-			case SDL_EVENT_MOUSE_BUTTON_DOWN: {
+			case (SDL_EVENT_MOUSE_BUTTON_DOWN): {
 				if (event.button.button < ROSE_MOUSE_BUTTON_COUNT) {
 					rose__mouse_pressed[event.button.button] = true;
 				} break;
 			}
-			case SDL_EVENT_MOUSE_BUTTON_UP: {
+			case (SDL_EVENT_MOUSE_BUTTON_UP): {
 				if (event.button.button < ROSE_MOUSE_BUTTON_COUNT) {
 					rose__mouse_released[event.button.button] = true;
 				} break;
 			}
-			case SDL_EVENT_MOUSE_WHEEL: {
+			case (SDL_EVENT_MOUSE_WHEEL): {
 				const float direction = (event.wheel.direction == SDL_MOUSEWHEEL_FLIPPED) ? (-1.0f) : (1.0f);
 				rose__mouse_scroll += event.wheel.y * direction;
 				break;
 			}
-			case SDL_EVENT_MOUSE_MOTION: {
+			case (SDL_EVENT_MOUSE_MOTION): {
 				rose__mouse_velocity.x += event.motion.xrel;
 				rose__mouse_velocity.y += event.motion.yrel;
 				break;
@@ -261,19 +263,32 @@ bool ROSE_WindowIsOpen(void)
 float ROSE_WindowFPS(void)
 {
 	ROSE_CHECK_ALIVE(true);
+	
 	return rose__fps;
 }
 
 float ROSE_FrameDelta(void)
 {
 	ROSE_CHECK_ALIVE(true);
+	
 	return rose__frame_delta;
 }
 
 double ROSE_Time(void)
 {
 	ROSE_CHECK_ALIVE(true);
+	
 	return (double)(SDL_GetTicksNS() - rose__start_ticks) / (double)SDL_NS_PER_SECOND;
+}
+
+ROSE_Vec2 ROSE_WindowSize(void)
+{
+	ROSE_CHECK_ALIVE(true);
+	
+	return (ROSE_Vec2) {
+		.x = (float)rose__swapchain_width,
+		.y = (float)rose__swapchain_height,
+	};
 }
 
 void ROSE_FrameClear(ROSE_Color color)

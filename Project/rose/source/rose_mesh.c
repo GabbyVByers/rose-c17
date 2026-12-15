@@ -5,10 +5,6 @@
 
 #include "rose_internal.h"
 
-/*
- *   API
- */
-
 ROSE_Mesh* ROSE_MeshCreate(const ROSE_Vertex3D* vertices, const unsigned count)
 {
 	ROSE_CHECK_ALIVE(true);

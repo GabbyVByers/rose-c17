@@ -5,13 +5,8 @@
 
 #include "rose_internal.h"
 
-static float      rose__clamp(float);
 static uint32_t   rose__cast_pixel(ROSE_Color);
 static ROSE_Color rose__cast_color(uint32_t);
-
-/*
- *   API
- */
 
 ROSE_Image* ROSE_ImageCreate(unsigned width, unsigned height)
 {
@@ -191,24 +186,13 @@ uint32_t* ROSE_ImageCopyPixels(const ROSE_Image* image)
 	return pixels;
 }
 
-/*
- *   Internal
- */
-
-static float rose__clamp(float value)
-{
-	value = (value > 0.0f) ? value : 0.0f;
-	value = (value < 1.0f) ? value : 1.0f;
-	return value;
-}
-
 static uint32_t rose__cast_pixel(ROSE_Color color)
 {
 	return
-		((uint32_t)(rose__clamp(color.r) * 255.0f + 0.5f))       |
-		((uint32_t)(rose__clamp(color.g) * 255.0f + 0.5f) << 8)  |
-		((uint32_t)(rose__clamp(color.b) * 255.0f + 0.5f) << 16) |
-		((uint32_t)(rose__clamp(color.a) * 255.0f + 0.5f) << 24);
+		((uint32_t)(ROSE_Clamp(color.r, 0.0f, 1.0f) * 255.0f + 0.5f))       |
+		((uint32_t)(ROSE_Clamp(color.g, 0.0f, 1.0f) * 255.0f + 0.5f) << 8)  |
+		((uint32_t)(ROSE_Clamp(color.b, 0.0f, 1.0f) * 255.0f + 0.5f) << 16) |
+		((uint32_t)(ROSE_Clamp(color.a, 0.0f, 1.0f) * 255.0f + 0.5f) << 24);
 }
 
 static ROSE_Color rose__cast_color(uint32_t pixel)

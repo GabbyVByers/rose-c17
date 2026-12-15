@@ -9,10 +9,6 @@
 static SDL_GPUTransferBuffer* rose__transfer_create(uint32_t);
 static void                   rose__transfer_write(SDL_GPUTransferBuffer*, const void*, uint32_t, bool);
 
-/*
- *   API
- */
-
 SDL_GPUTexture* ROSE__TextureCreate(const uint32_t* pixels, const unsigned width, const unsigned height)
 {
 	ROSE_ASSERT(pixels != NULL);
@@ -310,10 +306,6 @@ void ROSE__Draw(SDL_GPUBuffer* buffer, const unsigned count, const ROSE_Primitiv
 	SDL_PushGPUVertexUniformData(rose__command_buffer, 0, &uniforms, sizeof(uniforms));
 	SDL_DrawGPUPrimitives(rose__render_pass, count, 1, 0, 0);
 }
-
-/*
- *   Internal
- */
 
 static SDL_GPUTransferBuffer* rose__transfer_create(const uint32_t size)
 {

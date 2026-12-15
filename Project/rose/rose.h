@@ -84,7 +84,7 @@ typedef struct ROSE_Draw2D {
 	ROSE_Vec2 position;
 	float scale;
 	ROSE_Color color;
-	ROSE_Texture* texture;
+	const ROSE_Texture* texture;
 	ROSE_Primitive primitive;
 } ROSE_Draw2D;
 
@@ -93,7 +93,7 @@ typedef struct ROSE_Draw3D {
 	float scale;
 	ROSE_Quat orientation;
 	ROSE_Color color;
-	ROSE_Texture* texture;
+	const ROSE_Texture* texture;
 	ROSE_Primitive primitive;
 } ROSE_Draw3D;
 
@@ -107,15 +107,17 @@ typedef struct ROSE_Camera {
 
 void ROSE_Init(const char* title, unsigned width, unsigned height);
 void ROSE_Quit(void);
+void ROSE_Free(void* pointer);
 
-void   ROSE_WindowVSync(bool vsync);
-bool   ROSE_WindowMinimized(void);
-bool   ROSE_WindowIsOpen(void);
-float  ROSE_WindowFPS(void);
-float  ROSE_FrameDelta(void);
-double ROSE_Time(void);
-void   ROSE_FrameClear(ROSE_Color color);
-void   ROSE_FrameRender(void);
+void      ROSE_WindowVSync(bool vsync);
+bool      ROSE_WindowMinimized(void);
+bool      ROSE_WindowIsOpen(void);
+float     ROSE_WindowFPS(void);
+float     ROSE_FrameDelta(void);
+double    ROSE_Time(void);
+ROSE_Vec2 ROSE_WindowSize(void);
+void      ROSE_FrameClear(ROSE_Color color);
+void      ROSE_FrameRender(void);
 
 bool      ROSE_MousePressing(ROSE_MouseButton button);
 bool      ROSE_MousePressed(ROSE_MouseButton button);
