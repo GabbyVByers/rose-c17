@@ -75,6 +75,8 @@ void ROSE_SpriteDraw(const ROSE_Sprite* sprite, const ROSE_Draw2D draw)
 	const ROSE_Color color = draw.color;
 	const ROSE_Vec2 position = draw.position;
 	const float scale = draw.scale;
+	const ROSE_Vec2 pivot = draw.pivot;
+	const float rotation = draw.rotation;
 	
 	const ROSE_DrawUniforms uniforms = {
 		.tint = { color.r, color.g, color.b, color.a },
@@ -86,6 +88,8 @@ void ROSE_SpriteDraw(const ROSE_Sprite* sprite, const ROSE_Draw2D draw)
 		},
 		.offset = { position.x, position.y },
 		.scale = { (float)sprite->width * scale, (float)sprite->height * scale },
+		.pivot = { position.x + pivot.x, position.y + pivot.y },
+		.rotation = rotation,
 	};
 	
 	ROSE__Draw(rose__quad_buffer, ROSE_VERTICES_PER_QUAD, ROSE_TRIANGLES, sprite->texture, rose__nearest_sampler, uniforms);

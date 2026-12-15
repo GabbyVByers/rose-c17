@@ -154,7 +154,9 @@ typedef struct ROSE_DrawUniforms {
 	float screen[2];
 	float offset[2];
 	float scale[2];
-	float padding[2];
+	float pivot[2];
+	float rotation;
+	float padding[3];
 } ROSE_DrawUniforms;
 
 typedef struct ROSE_MeshUniforms {

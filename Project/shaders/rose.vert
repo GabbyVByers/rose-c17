@@ -22,11 +22,17 @@ layout(set = 1, binding = 0, std140) uniform Draw {
 	vec2 screen;
 	vec2 offset;
 	vec2 scale;
+	vec2 pivot;
+	float rotation;
 } draw;
 
 void main()
 {
-	vec2 pixel = (in_position * draw.scale) + draw.offset;
+	float c = cos(radians(draw.rotation));
+	float s = sin(radians(draw.rotation));
+	
+	vec2 pixel = (in_position * draw.scale) + draw.offset - draw.pivot;
+	pixel      = vec2((pixel.x * c) - (pixel.y * s), (pixel.x * s) + (pixel.y * c)) + draw.pivot;
 	vec2 ndc   = ((pixel / draw.screen) * 2.0) - 1.0;
 	
 	gl_Position  = vec4(ndc.x, -ndc.y, 0.0, 1.0);

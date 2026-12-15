@@ -57,12 +57,16 @@ void ROSE_ShapeDraw(const ROSE_Shape* shape, const ROSE_Draw2D draw)
 	const float scale = draw.scale;
 	const ROSE_Texture* texture = draw.texture;
 	const ROSE_Primitive primitive = draw.primitive;
+	const ROSE_Vec2 pivot = draw.pivot;
+	const float rotation = draw.rotation;
 	
 	const ROSE_DrawUniforms uniforms = {
-		.tint    = { color.r, color.g, color.b, color.a },
-		.uv_rect = { 0.0f, 0.0f, 1.0f, 1.0f },
-		.offset  = { position.x, position.y },
-		.scale   = { scale, scale },
+		.tint     = { color.r, color.g, color.b, color.a },
+		.uv_rect  = { 0.0f, 0.0f, 1.0f, 1.0f },
+		.offset   = { position.x, position.y },
+		.scale    = { scale, scale },
+		.pivot    = { position.x + pivot.x, position.y + pivot.y },
+		.rotation = rotation,
 	};
 	
 	SDL_GPUTexture* handle =

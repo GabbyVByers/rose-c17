@@ -32,6 +32,8 @@
 ((ROSE_Draw2D) {                       \
 .position    = ROSE_VEC2_ZERO,         \
 .scale       = 1.0f,                   \
+.rotation    = 0.0f,                   \
+.pivot       = ROSE_VEC2_ZERO,         \
 .color       = ROSE_COLOR_WHITE,       \
 .texture     = NULL,                   \
 .primitive   = ROSE_TRIANGLES })
@@ -83,6 +85,8 @@ typedef struct ROSE_Vertex3D {
 typedef struct ROSE_Draw2D {
 	ROSE_Vec2 position;
 	float scale;
+	float rotation;
+	ROSE_Vec2 pivot;
 	ROSE_Color color;
 	const ROSE_Texture* texture;
 	ROSE_Primitive primitive;
