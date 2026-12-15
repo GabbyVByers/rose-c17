@@ -201,6 +201,10 @@
       <Outputs>$(OutDir)shaders\%(Filename)%(Extension).spv</Outputs>
     </CustomBuild>
   </ItemGroup>
+  <ItemGroup>
+    <Image Include="textures\chessboard.png" />
+    <Image Include="textures\chessmen.png" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>

@@ -83,4 +83,12 @@
     <CustomBuild Include="shaders\rose.vert" />
     <CustomBuild Include="shaders\rose3d.vert" />
   </ItemGroup>
+  <ItemGroup>
+    <Image Include="textures\chessboard.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="textures\chessmen.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+  </ItemGroup>
 </Project>
