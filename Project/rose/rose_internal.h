@@ -86,12 +86,20 @@ do { const int rose___status = (expr); if (rose___status != FONT_SUCCESS) {  \
 #define ROSE_GLOBAL(type, name) extern type name;
 #endif
 
-#define ROSE_VERTICES_PER_QUAD  6u
-#define ROSE_FONT_GLYPH_COUNT   256u
+#define ROSE_VERTICES_PER_QUAD   6u
+#define ROSE_FONT_GLYPH_COUNT    256u
+#define ROSE_MOUSE_BUTTON_COUNT  (SDL_BUTTON_X2 + 1)
 
 ROSE_GLOBAL(bool, rose__alive)
 ROSE_GLOBAL(bool, rose__frame)
 ROSE_GLOBAL(bool, rose__minimized)
+
+ROSE_GLOBAL(bool, rose__key_pressed[SDL_SCANCODE_COUNT])
+ROSE_GLOBAL(bool, rose__key_released[SDL_SCANCODE_COUNT])
+ROSE_GLOBAL(bool, rose__mouse_pressed[ROSE_MOUSE_BUTTON_COUNT])
+ROSE_GLOBAL(bool, rose__mouse_released[ROSE_MOUSE_BUTTON_COUNT])
+ROSE_GLOBAL(float, rose__mouse_scroll)
+ROSE_GLOBAL(ROSE_Vec2, rose__mouse_velocity)
 
 ROSE_GLOBAL(SDL_Window*, rose__window)
 ROSE_GLOBAL(SDL_GPUDevice*, rose__device)

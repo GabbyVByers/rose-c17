@@ -107,6 +107,14 @@ void ROSE_Quit(void)
 	rose__upload_buffer = NULL;
 	rose__upload_capacity = 0;
 	rose__minimized = false;
+
+	memset(rose__key_pressed, 0, sizeof(rose__key_pressed));
+	memset(rose__key_released, 0, sizeof(rose__key_released));
+	memset(rose__mouse_pressed, 0, sizeof(rose__mouse_pressed));
+	memset(rose__mouse_released, 0, sizeof(rose__mouse_released));
+	rose__mouse_scroll = 0.0f;
+	rose__mouse_velocity = ROSE_VEC2_ZERO;
+
 	rose__alive = false;
 }
 
@@ -139,13 +147,55 @@ bool ROSE_WindowIsOpen(void)
 {
 	ROSE_CHECK_ALIVE(true);
 	ROSE_CHECK_FRAME(false);
-	
+
+	memset(rose__key_pressed, 0, sizeof(rose__key_pressed));
+	memset(rose__key_released, 0, sizeof(rose__key_released));
+	memset(rose__mouse_pressed, 0, sizeof(rose__mouse_pressed));
+	memset(rose__mouse_released, 0, sizeof(rose__mouse_released));
+	rose__mouse_scroll = 0.0f;
+	rose__mouse_velocity = ROSE_VEC2_ZERO;
+
 	bool open = true;
 	SDL_Event event;
-	
+
 	while (SDL_PollEvent(&event)) {
-		if (event.type == SDL_EVENT_QUIT || event.type == SDL_EVENT_WINDOW_CLOSE_REQUESTED) {
-			open = false;
+		switch (event.type) {
+			case (SDL_EVENT_QUIT):
+			case (SDL_EVENT_WINDOW_CLOSE_REQUESTED): {
+				open = false;
+				break;
+			}
+			case SDL_EVENT_KEY_DOWN: {
+				if (!event.key.repeat && event.key.scancode < SDL_SCANCODE_COUNT) {
+					rose__key_pressed[event.key.scancode] = true;
+				} break;
+			}
+			case SDL_EVENT_KEY_UP: {
+				if (event.key.scancode < SDL_SCANCODE_COUNT) {
+					rose__key_released[event.key.scancode] = true;
+				} break;
+			}
+			case SDL_EVENT_MOUSE_BUTTON_DOWN: {
+				if (event.button.button < ROSE_MOUSE_BUTTON_COUNT) {
+					rose__mouse_pressed[event.button.button] = true;
+				} break;
+			}
+			case SDL_EVENT_MOUSE_BUTTON_UP: {
+				if (event.button.button < ROSE_MOUSE_BUTTON_COUNT) {
+					rose__mouse_released[event.button.button] = true;
+				} break;
+			}
+			case SDL_EVENT_MOUSE_WHEEL: {
+				const float direction = (event.wheel.direction == SDL_MOUSEWHEEL_FLIPPED) ? (-1.0f) : (1.0f);
+				rose__mouse_scroll += event.wheel.y * direction;
+				break;
+			}
+			case SDL_EVENT_MOUSE_MOTION: {
+				rose__mouse_velocity.x += event.motion.xrel;
+				rose__mouse_velocity.y += event.motion.yrel;
+				break;
+			}
+			default: break;
 		}
 	}
 	

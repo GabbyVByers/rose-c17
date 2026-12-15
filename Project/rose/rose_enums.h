@@ -6,6 +6,9 @@
 #ifndef ROSE_ENUMS_HEADER_GUARD
 #define ROSE_ENUMS_HEADER_GUARD
 
+#include "SDL3/SDL_mouse.h"
+#include "SDL3/SDL_scancode.h"
+
 typedef enum ROSE_Primitive {
 	ROSE_TRIANGLES,
 	ROSE_LINES,
