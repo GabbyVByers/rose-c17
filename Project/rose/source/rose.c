@@ -111,8 +111,10 @@ void ROSE_Quit(void)
 	SDL_ReleaseGPUSampler(rose__device, rose__linear_sampler);
 	
 	for (unsigned i = 0; i < ROSE_PRIMITIVE_COUNT; i++) {
-		SDL_ReleaseGPUGraphicsPipeline(rose__device, rose__pipelines[i]);
-		rose__pipelines[i] = NULL;
+		SDL_ReleaseGPUGraphicsPipeline(rose__device, rose__pipelines_2d[i]);
+		SDL_ReleaseGPUGraphicsPipeline(rose__device, rose__pipelines_3d[i]);
+		rose__pipelines_2d[i] = NULL;
+		rose__pipelines_3d[i] = NULL;
 	}
 	
 	SDL_ReleaseWindowFromGPUDevice(rose__device, rose__window);

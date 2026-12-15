@@ -192,6 +192,13 @@
       <Message>Compiling shader %(Filename)%(Extension)</Message>
       <Outputs>$(OutDir)shaders\%(Filename)%(Extension).spv</Outputs>
     </CustomBuild>
+    <CustomBuild Include="shaders\rose3d.vert">
+      <FileType>Document</FileType>
+      <Command>if not exist "$(OutDir)shaders" mkdir "$(OutDir)shaders"
+"$(VULKAN_SDK)\Bin\glslc.exe" "%(FullPath)" -o "$(OutDir)shaders\%(Filename)%(Extension).spv"</Command>
+      <Message>Compiling shader %(Filename)%(Extension)</Message>
+      <Outputs>$(OutDir)shaders\%(Filename)%(Extension).spv</Outputs>
+    </CustomBuild>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

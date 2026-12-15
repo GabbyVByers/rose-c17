@@ -78,5 +78,6 @@
   <ItemGroup>
     <CustomBuild Include="shaders\rose.frag" />
     <CustomBuild Include="shaders\rose.vert" />
+    <CustomBuild Include="shaders\rose3d.vert" />
   </ItemGroup>
 </Project>

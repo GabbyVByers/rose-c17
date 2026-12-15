@@ -164,11 +164,17 @@ void ROSE__PipelinesCreate(void)
 		[ROSE_POINTS]    = SDL_GPU_PRIMITIVETYPE_POINTLIST,
 	};
 	
-	const uint8_t* vertex_code;
-	size_t vertex_size;
-	ROSE__ShaderLoad("shaders/rose.vert.spv", &vertex_code, &vertex_size);
-	SDL_GPUShader* vertex_shader = ROSE__ShaderCreate(vertex_code, vertex_size, SDL_GPU_SHADERSTAGE_VERTEX, 0, 1);
-	SDL_free((void*)vertex_code);
+	const uint8_t* vertex_2d_code;
+	size_t vertex_2d_size;
+	ROSE__ShaderLoad("shaders/rose.vert.spv", &vertex_2d_code, &vertex_2d_size);
+	SDL_GPUShader* vertex_2d_shader = ROSE__ShaderCreate(vertex_2d_code, vertex_2d_size, SDL_GPU_SHADERSTAGE_VERTEX, 0, 1);
+	SDL_free((void*)vertex_2d_code);
+	
+	const uint8_t* vertex_3d_code;
+	size_t vertex_3d_size;
+	ROSE__ShaderLoad("shaders/rose3d.vert.spv", &vertex_3d_code, &vertex_3d_size);
+	SDL_GPUShader* vertex_3d_shader = ROSE__ShaderCreate(vertex_3d_code, vertex_3d_size, SDL_GPU_SHADERSTAGE_VERTEX, 0, 1);
+	SDL_free((void*)vertex_3d_code);
 	
 	const uint8_t* fragment_code;
 	size_t fragment_size;
@@ -176,16 +182,28 @@ void ROSE__PipelinesCreate(void)
 	SDL_GPUShader* fragment_shader = ROSE__ShaderCreate(fragment_code, fragment_size, SDL_GPU_SHADERSTAGE_FRAGMENT, 1, 0);
 	SDL_free((void*)fragment_code);
 	
-	const SDL_GPUVertexBufferDescription vertex_buffer = {
+	const SDL_GPUVertexBufferDescription vertex_buffer_2d = {
 		.slot = 0,
 		.pitch = sizeof(ROSE_Vertex2D),
 		.input_rate = SDL_GPU_VERTEXINPUTRATE_VERTEX,
 	};
 	
-	const SDL_GPUVertexAttribute vertex_attributes[] = {
-		{ .location = 0, .buffer_slot = 0, .format = SDL_GPU_VERTEXELEMENTFORMAT_FLOAT2, .offset = offsetof(ROSE_Vertex2D, position) },
+	const SDL_GPUVertexAttribute vertex_attributes_2d[] = {
+		{ .location = 0, .buffer_slot = 0, .format = SDL_GPU_VERTEXELEMENTFORMAT_FLOAT2, .offset = offsetof(ROSE_Vertex2D, position)  },
 		{ .location = 1, .buffer_slot = 0, .format = SDL_GPU_VERTEXELEMENTFORMAT_FLOAT2, .offset = offsetof(ROSE_Vertex2D, texcoords) },
-		{ .location = 2, .buffer_slot = 0, .format = SDL_GPU_VERTEXELEMENTFORMAT_FLOAT4, .offset = offsetof(ROSE_Vertex2D, color) },
+		{ .location = 2, .buffer_slot = 0, .format = SDL_GPU_VERTEXELEMENTFORMAT_FLOAT4, .offset = offsetof(ROSE_Vertex2D, color)     },
+	};
+	
+	const SDL_GPUVertexBufferDescription vertex_buffer_3d = {
+		.slot = 0,
+		.pitch = sizeof(ROSE_Vertex3D),
+		.input_rate = SDL_GPU_VERTEXINPUTRATE_VERTEX,
+	};
+	
+	const SDL_GPUVertexAttribute vertex_attributes_3d[] = {
+		{ .location = 0, .buffer_slot = 0, .format = SDL_GPU_VERTEXELEMENTFORMAT_FLOAT3, .offset = offsetof(ROSE_Vertex3D, position)  },
+		{ .location = 1, .buffer_slot = 0, .format = SDL_GPU_VERTEXELEMENTFORMAT_FLOAT2, .offset = offsetof(ROSE_Vertex3D, texcoords) },
+		{ .location = 2, .buffer_slot = 0, .format = SDL_GPU_VERTEXELEMENTFORMAT_FLOAT4, .offset = offsetof(ROSE_Vertex3D, color)     },
 	};
 	
 	const SDL_GPUColorTargetDescription color_target = {
@@ -201,14 +219,36 @@ void ROSE__PipelinesCreate(void)
 		},
 	};
 	
-	SDL_GPUGraphicsPipelineCreateInfo info = {
-		.vertex_shader = vertex_shader,
+	SDL_GPUGraphicsPipelineCreateInfo info_2d = {
+		.vertex_shader = vertex_2d_shader,
 		.fragment_shader = fragment_shader,
 		.vertex_input_state = {
-			.vertex_buffer_descriptions = &vertex_buffer,
+			.vertex_buffer_descriptions = &vertex_buffer_2d,
 			.num_vertex_buffers = 1,
-			.vertex_attributes = vertex_attributes,
-			.num_vertex_attributes = SDL_arraysize(vertex_attributes),
+			.vertex_attributes = vertex_attributes_2d,
+			.num_vertex_attributes = SDL_arraysize(vertex_attributes_2d),
+		},
+		.target_info = {
+			.color_target_descriptions = &color_target,
+			.num_color_targets = 1,
+			.depth_stencil_format = rose__depth_format,
+			.has_depth_stencil_target = true,
+		},
+	};
+	
+	SDL_GPUGraphicsPipelineCreateInfo info_3d = {
+		.vertex_shader = vertex_3d_shader,
+		.fragment_shader = fragment_shader,
+		.vertex_input_state = {
+			.vertex_buffer_descriptions = &vertex_buffer_3d,
+			.num_vertex_buffers = 1,
+			.vertex_attributes = vertex_attributes_3d,
+			.num_vertex_attributes = SDL_arraysize(vertex_attributes_3d),
+		},
+		.depth_stencil_state = {
+			.compare_op = SDL_GPU_COMPAREOP_LESS,
+			.enable_depth_test = true,
+			.enable_depth_write = true,
 		},
 		.target_info = {
 			.color_target_descriptions = &color_target,
@@ -219,20 +259,21 @@ void ROSE__PipelinesCreate(void)
 	};
 	
 	for (unsigned i = 0; i < ROSE_PRIMITIVE_COUNT; i++) {
-		info.primitive_type = primitive_types[i];
-		SDL_CHECK(rose__pipelines[i] = SDL_CreateGPUGraphicsPipeline(rose__device, &info));
+		info_2d.primitive_type = primitive_types[i];
+		info_3d.primitive_type = primitive_types[i];
+		SDL_CHECK(rose__pipelines_2d[i] = SDL_CreateGPUGraphicsPipeline(rose__device, &info_2d));
+		SDL_CHECK(rose__pipelines_3d[i] = SDL_CreateGPUGraphicsPipeline(rose__device, &info_3d));
 	}
 	
-	SDL_ReleaseGPUShader(rose__device, vertex_shader);
+	SDL_ReleaseGPUShader(rose__device, vertex_2d_shader);
+	SDL_ReleaseGPUShader(rose__device, vertex_3d_shader);
 	SDL_ReleaseGPUShader(rose__device, fragment_shader);
 }
 
-void ROSE__PipelineBind(const ROSE_Primitive primitive)
+void ROSE__PipelineBind(SDL_GPUGraphicsPipeline* pipeline)
 {
-	ROSE_ASSERT((unsigned)primitive < ROSE_PRIMITIVE_COUNT);
+	ROSE_ASSERT(pipeline != NULL);
 	ROSE_ASSERT(rose__render_pass != NULL);
-	
-	SDL_GPUGraphicsPipeline* pipeline = rose__pipelines[primitive];
 	
 	if (pipeline != rose__bound_pipeline) {
 		SDL_BindGPUGraphicsPipeline(rose__render_pass, pipeline);
@@ -245,6 +286,7 @@ void ROSE__Draw(SDL_GPUBuffer* buffer, const unsigned count, const ROSE_Primitiv
 	ROSE_ASSERT(buffer != NULL);
 	ROSE_ASSERT(texture != NULL);
 	ROSE_ASSERT(sampler != NULL);
+	ROSE_ASSERT((unsigned)primitive < ROSE_PRIMITIVE_COUNT);
 	
 	if (rose__render_pass == NULL) {
 		return;
@@ -262,7 +304,7 @@ void ROSE__Draw(SDL_GPUBuffer* buffer, const unsigned count, const ROSE_Primitiv
 		.sampler = sampler,
 	};
 	
-	ROSE__PipelineBind(primitive);
+	ROSE__PipelineBind(rose__pipelines_2d[primitive]);
 	SDL_BindGPUVertexBuffers(rose__render_pass, 0, &buffer_binding, 1);
 	SDL_BindGPUFragmentSamplers(rose__render_pass, 0, &sampler_binding, 1);
 	SDL_PushGPUVertexUniformData(rose__command_buffer, 0, &uniforms, sizeof(uniforms));
