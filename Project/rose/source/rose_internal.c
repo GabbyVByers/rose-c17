@@ -187,8 +187,8 @@ void ROSE__PipelinesCreate(void)
 	};
 	
 	const SDL_GPUVertexAttribute vertex_attributes[] = {
-		{ .location = 0, .buffer_slot = 0, .format = SDL_GPU_VERTEXELEMENTFORMAT_FLOAT2, .offset = offsetof(ROSE_Vertex2D, x) },
-		{ .location = 1, .buffer_slot = 0, .format = SDL_GPU_VERTEXELEMENTFORMAT_FLOAT2, .offset = offsetof(ROSE_Vertex2D, u) },
+		{ .location = 0, .buffer_slot = 0, .format = SDL_GPU_VERTEXELEMENTFORMAT_FLOAT2, .offset = offsetof(ROSE_Vertex2D, position) },
+		{ .location = 1, .buffer_slot = 0, .format = SDL_GPU_VERTEXELEMENTFORMAT_FLOAT2, .offset = offsetof(ROSE_Vertex2D, texcoords) },
 		{ .location = 2, .buffer_slot = 0, .format = SDL_GPU_VERTEXELEMENTFORMAT_FLOAT4, .offset = offsetof(ROSE_Vertex2D, color) },
 	};
 	
@@ -229,7 +229,7 @@ void ROSE__PipelinesCreate(void)
 	SDL_ReleaseGPUShader(rose__device, fragment_shader);
 }
 
-void ROSE__PipelineBind(const ROSE_PRIMITIVE primitive)
+void ROSE__PipelineBind(const ROSE_Primitive primitive)
 {
 	ROSE_ASSERT((unsigned)primitive < ROSE_PRIMITIVE_COUNT);
 	ROSE_ASSERT(rose__render_pass != NULL);
@@ -242,7 +242,7 @@ void ROSE__PipelineBind(const ROSE_PRIMITIVE primitive)
 	}
 }
 
-unsigned ROSE__PrimitiveVertexCount(const ROSE_PRIMITIVE primitive)
+unsigned ROSE__PrimitiveVertexCount(const ROSE_Primitive primitive)
 {
 	static const unsigned vertex_counts[ROSE_PRIMITIVE_COUNT] = {
 		[ROSE_TRIANGLES] = 3,
@@ -255,7 +255,7 @@ unsigned ROSE__PrimitiveVertexCount(const ROSE_PRIMITIVE primitive)
 	return vertex_counts[primitive];
 }
 
-void ROSE__Draw(SDL_GPUBuffer* buffer, const unsigned count, const ROSE_PRIMITIVE primitive, SDL_GPUTexture* texture, SDL_GPUSampler* sampler, ROSE_DrawUniforms uniforms)
+void ROSE__Draw(SDL_GPUBuffer* buffer, const unsigned count, const ROSE_Primitive primitive, SDL_GPUTexture* texture, SDL_GPUSampler* sampler, ROSE_DrawUniforms uniforms)
 {
 	ROSE_ASSERT(buffer != NULL);
 	ROSE_ASSERT(texture != NULL);

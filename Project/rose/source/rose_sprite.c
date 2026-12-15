@@ -60,7 +60,7 @@ void ROSE_SpriteRegion(ROSE_Sprite* sprite, const unsigned xpos, const unsigned 
 	sprite->height = height;
 }
 
-void ROSE_SpriteDraw(const ROSE_Sprite* sprite, const float xpos, const float ypos, const float scale, const ROSE_Color color)
+void ROSE_SpriteDraw(const ROSE_Sprite* sprite, const ROSE_Draw2D draw)
 {
 	ROSE_CHECK_ALIVE(true);
 	ROSE_CHECK_FRAME(true);
@@ -70,6 +70,10 @@ void ROSE_SpriteDraw(const ROSE_Sprite* sprite, const float xpos, const float yp
 	const float texture_width = (float)sprite->texture_width;
 	const float texture_height = (float)sprite->texture_height;
 	
+	const ROSE_Color color = draw.color;
+	const ROSE_Vec2 position = draw.position;
+	const float scale = draw.scale;
+
 	const ROSE_DrawUniforms uniforms = {
 		.tint = { color.r, color.g, color.b, color.a },
 		.uv_rect = {
@@ -78,7 +82,7 @@ void ROSE_SpriteDraw(const ROSE_Sprite* sprite, const float xpos, const float yp
 			(float)sprite->width  / texture_width,
 			(float)sprite->height / texture_height,
 		},
-		.offset = { xpos, ypos },
+		.offset = { position.x, position.y },
 		.scale = { (float)sprite->width * scale, (float)sprite->height * scale },
 	};
 	

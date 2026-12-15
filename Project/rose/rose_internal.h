@@ -87,7 +87,6 @@ do { const int rose___status = (expr); if (rose___status != FONT_SUCCESS) {  \
 #endif
 
 #define ROSE_VERTICES_PER_QUAD  6u
-#define ROSE_PRIMITIVE_COUNT    3u
 #define ROSE_FONT_GLYPH_COUNT   256u
 
 ROSE_GLOBAL(bool, rose__alive)
@@ -191,9 +190,9 @@ void            ROSE__VertexBufferUpload(SDL_GPUBuffer* buffer, const ROSE_Verte
 void            ROSE__ShaderLoad(const char* path, const uint8_t** out_code, size_t* out_size);
 SDL_GPUShader*  ROSE__ShaderCreate(const uint8_t* code, size_t size, SDL_GPUShaderStage stage, uint32_t num_samplers, uint32_t uniform_count);
 void            ROSE__PipelinesCreate(void);
-void            ROSE__PipelineBind(ROSE_PRIMITIVE primitive);
-unsigned        ROSE__PrimitiveVertexCount(ROSE_PRIMITIVE primitive);
-void            ROSE__Draw(SDL_GPUBuffer* buffer, unsigned count, ROSE_PRIMITIVE primitive, SDL_GPUTexture* texture, SDL_GPUSampler* sampler, ROSE_DrawUniforms uniforms);
+void            ROSE__PipelineBind(ROSE_Primitive primitive);
+unsigned        ROSE__PrimitiveVertexCount(ROSE_Primitive primitive);
+void            ROSE__Draw(SDL_GPUBuffer* buffer, unsigned count, ROSE_Primitive primitive, SDL_GPUTexture* texture, SDL_GPUSampler* sampler, ROSE_DrawUniforms uniforms);
 
 #endif /* ROSE_INTERNAL_HEADER_GUARD */
 

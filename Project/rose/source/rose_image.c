@@ -214,10 +214,10 @@ static uint32_t rose__cast_pixel(ROSE_Color color)
 static ROSE_Color rose__cast_color(uint32_t pixel)
 {
 	return (ROSE_Color) {
-		.r = (float)(uint8_t)(pixel)       / 255.0f,
-		.g = (float)(uint8_t)(pixel >> 8)  / 255.0f,
-		.b = (float)(uint8_t)(pixel >> 16) / 255.0f,
-		.a = (float)(uint8_t)(pixel >> 24) / 255.0f,
+		.r = (float)((uint8_t)(pixel)       / 255.0f),
+		.g = (float)((uint8_t)(pixel >> 8)  / 255.0f),
+		.b = (float)((uint8_t)(pixel >> 16) / 255.0f),
+		.a = (float)((uint8_t)(pixel >> 24) / 255.0f),
 	};
 }
 

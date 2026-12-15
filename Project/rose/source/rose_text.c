@@ -91,7 +91,7 @@ void ROSE_TextSize(const ROSE_Text* text, unsigned* width, unsigned* height)
 	}
 }
 
-void ROSE_TextDraw(const ROSE_Text* text, const float xpos, const float ypos, const float scale, const ROSE_Color color)
+void ROSE_TextDraw(const ROSE_Text* text, const ROSE_Vec2 position, const float scale, const ROSE_Color color)
 {
 	ROSE_CHECK_ALIVE(true);
 	ROSE_CHECK_FRAME(true);
@@ -105,7 +105,7 @@ void ROSE_TextDraw(const ROSE_Text* text, const float xpos, const float ypos, co
 	const ROSE_DrawUniforms uniforms = {
 		.tint    = { color.r, color.g, color.b, color.a },
 		.uv_rect = { 0.0f, 0.0f, 1.0f, 1.0f },
-		.offset  = { xpos, ypos },
+		.offset  = { position.x, position.y },
 		.scale   = { scale, scale },
 	};
 	
@@ -233,12 +233,12 @@ static void rose__text_build(ROSE_Text* text, const char* format, va_list args)
 			const float v1 = (float)(glyph->y + glyph->height) / atlas_height;
 			
 			const ROSE_Vertex2D quad[ROSE_VERTICES_PER_QUAD] = {
-				{ .x = x0, .y = y0, .u = u0, .v = v0, .color = ROSE_COLOR_WHITE },
-				{ .x = x1, .y = y0, .u = u1, .v = v0, .color = ROSE_COLOR_WHITE },
-				{ .x = x1, .y = y1, .u = u1, .v = v1, .color = ROSE_COLOR_WHITE },
-				{ .x = x0, .y = y0, .u = u0, .v = v0, .color = ROSE_COLOR_WHITE },
-				{ .x = x1, .y = y1, .u = u1, .v = v1, .color = ROSE_COLOR_WHITE },
-				{ .x = x0, .y = y1, .u = u0, .v = v1, .color = ROSE_COLOR_WHITE },
+				{ .position = { x0, y0 }, .texcoords = { u0, v0 }, .color = ROSE_COLOR_WHITE },
+				{ .position = { x1, y0 }, .texcoords = { u1, v0 }, .color = ROSE_COLOR_WHITE },
+				{ .position = { x1, y1 }, .texcoords = { u1, v1 }, .color = ROSE_COLOR_WHITE },
+				{ .position = { x0, y0 }, .texcoords = { u0, v0 }, .color = ROSE_COLOR_WHITE },
+				{ .position = { x1, y1 }, .texcoords = { u1, v1 }, .color = ROSE_COLOR_WHITE },
+				{ .position = { x0, y1 }, .texcoords = { u0, v1 }, .color = ROSE_COLOR_WHITE },
 			};
 			
 			memcpy(vertices + count, quad, sizeof(quad));

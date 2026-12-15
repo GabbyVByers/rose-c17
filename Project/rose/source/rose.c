@@ -50,12 +50,12 @@ void ROSE_Init(const char* title, unsigned width, unsigned height)
 	rose__white_texture = ROSE__TextureCreate(&white, 1, 1);
 	
 	static const ROSE_Vertex2D quad[ROSE_VERTICES_PER_QUAD] = {
-		{ .x = 0.0f, .y = 0.0f, .u = 0.0f, .v = 0.0f, .color = { 1.0f, 1.0f, 1.0f, 1.0f } },
-		{ .x = 1.0f, .y = 0.0f, .u = 1.0f, .v = 0.0f, .color = { 1.0f, 1.0f, 1.0f, 1.0f } },
-		{ .x = 1.0f, .y = 1.0f, .u = 1.0f, .v = 1.0f, .color = { 1.0f, 1.0f, 1.0f, 1.0f } },
-		{ .x = 0.0f, .y = 0.0f, .u = 0.0f, .v = 0.0f, .color = { 1.0f, 1.0f, 1.0f, 1.0f } },
-		{ .x = 1.0f, .y = 1.0f, .u = 1.0f, .v = 1.0f, .color = { 1.0f, 1.0f, 1.0f, 1.0f } },
-		{ .x = 0.0f, .y = 1.0f, .u = 0.0f, .v = 1.0f, .color = { 1.0f, 1.0f, 1.0f, 1.0f } },
+		{ .position = { 0.0f, 0.0f }, .texcoords = { 0.0f, 0.0f }, .color = { 1.0f, 1.0f, 1.0f, 1.0f } },
+		{ .position = { 1.0f, 0.0f }, .texcoords = { 1.0f, 0.0f }, .color = { 1.0f, 1.0f, 1.0f, 1.0f } },
+		{ .position = { 1.0f, 1.0f }, .texcoords = { 1.0f, 1.0f }, .color = { 1.0f, 1.0f, 1.0f, 1.0f } },
+		{ .position = { 0.0f, 0.0f }, .texcoords = { 0.0f, 0.0f }, .color = { 1.0f, 1.0f, 1.0f, 1.0f } },
+		{ .position = { 1.0f, 1.0f }, .texcoords = { 1.0f, 1.0f }, .color = { 1.0f, 1.0f, 1.0f, 1.0f } },
+		{ .position = { 0.0f, 1.0f }, .texcoords = { 0.0f, 1.0f }, .color = { 1.0f, 1.0f, 1.0f, 1.0f } },
 	};
 	
 	rose__quad_buffer = ROSE__VertexBufferCreate(ROSE_VERTICES_PER_QUAD);

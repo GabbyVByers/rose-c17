@@ -42,17 +42,23 @@ void ROSE_ShapeDestroy(ROSE_Shape* shape)
 	rose__shape_count--;
 }
 
-void ROSE_ShapeDraw(const ROSE_Shape* shape, const float xpos, const float ypos, const float scale, const ROSE_Color color, const ROSE_Texture* texture, const ROSE_PRIMITIVE primitive)
+void ROSE_ShapeDraw(const ROSE_Shape* shape, const ROSE_Draw2D draw)
 {
 	ROSE_CHECK_ALIVE(true);
 	ROSE_CHECK_FRAME(true);
 	
 	ROSE_ASSERT(shape != NULL);
 	
+	const ROSE_Color color = draw.color;
+	const ROSE_Vec2 position = draw.position;
+	const float scale = draw.scale;
+	const ROSE_Texture* texture = draw.texture;
+	const ROSE_Primitive primitive = draw.primitive;
+
 	const ROSE_DrawUniforms uniforms = {
 		.tint    = { color.r, color.g, color.b, color.a },
 		.uv_rect = { 0.0f, 0.0f, 1.0f, 1.0f },
-		.offset  = { xpos, ypos },
+		.offset  = { position.x, position.y },
 		.scale   = { scale, scale },
 	};
 	
