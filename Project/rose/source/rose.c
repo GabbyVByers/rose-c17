@@ -112,6 +112,9 @@ void ROSE_Quit(void)
 
 void ROSE_WindowVSync(bool vsync)
 {
+	ROSE_CHECK_ALIVE(true);
+	ROSE_CHECK_FRAME(false);
+
 	SDL_GPUPresentMode mode = SDL_GPU_PRESENTMODE_VSYNC;
 	
 	if (!vsync) {
@@ -135,6 +138,7 @@ bool ROSE_WindowMinimized(void)
 bool ROSE_WindowIsOpen(void)
 {
 	ROSE_CHECK_ALIVE(true);
+	ROSE_CHECK_FRAME(false);
 	
 	bool open = true;
 	SDL_Event event;

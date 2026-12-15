@@ -162,7 +162,7 @@ ROSE_Text*    ROSE_TextCreate(ROSE_Font* font, const char* format, ...);
 void          ROSE_TextDestroy(ROSE_Text* text);
 void          ROSE_TextUpdate(ROSE_Text* text, const char* format, ...);
 void          ROSE_TextSize(const ROSE_Text* text, unsigned* width, unsigned* height);
-void          ROSE_TextDraw(const ROSE_Text* text, ROSE_Vec2 position, float scale, ROSE_Color color);
+void          ROSE_TextDraw(const ROSE_Text* text, ROSE_Draw2D draw);
 
 ROSE_Mesh*    ROSE_MeshCreate(const ROSE_Vertex3D* vertices, unsigned count);
 void          ROSE_MeshDestroy(ROSE_Mesh* mesh);

@@ -4,6 +4,7 @@
  */
 
 #include "rose_internal.h"
+#include <math.h>
 
 #define ROSE_DEG_TO_RAD (3.1415927f / 180.0f)
 #define ROSE_EPSILON    (1e-8f)

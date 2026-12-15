@@ -80,6 +80,8 @@ void ROSE_TextUpdate(ROSE_Text* text, const char* format, ...)
 
 void ROSE_TextSize(const ROSE_Text* text, unsigned* width, unsigned* height)
 {
+	ROSE_CHECK_ALIVE(true);
+
 	ROSE_ASSERT(text != NULL);
 	
 	if (width != NULL) {
@@ -91,7 +93,7 @@ void ROSE_TextSize(const ROSE_Text* text, unsigned* width, unsigned* height)
 	}
 }
 
-void ROSE_TextDraw(const ROSE_Text* text, const ROSE_Vec2 position, const float scale, const ROSE_Color color)
+void ROSE_TextDraw(const ROSE_Text* text, const ROSE_Draw2D draw)
 {
 	ROSE_CHECK_ALIVE(true);
 	ROSE_CHECK_FRAME(true);
@@ -101,6 +103,10 @@ void ROSE_TextDraw(const ROSE_Text* text, const ROSE_Vec2 position, const float 
 	if (text->count == 0) {
 		return;
 	}
+	
+	const ROSE_Vec2 position = draw.position;
+	const float scale = draw.scale;
+	const ROSE_Color color = draw.color;
 	
 	const ROSE_DrawUniforms uniforms = {
 		.tint    = { color.r, color.g, color.b, color.a },

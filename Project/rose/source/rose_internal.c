@@ -242,25 +242,11 @@ void ROSE__PipelineBind(const ROSE_Primitive primitive)
 	}
 }
 
-unsigned ROSE__PrimitiveVertexCount(const ROSE_Primitive primitive)
-{
-	static const unsigned vertex_counts[ROSE_PRIMITIVE_COUNT] = {
-		[ROSE_TRIANGLES] = 3,
-		[ROSE_LINES]     = 2,
-		[ROSE_POINTS]    = 1,
-	};
-	
-	ROSE_ASSERT((unsigned)primitive < ROSE_PRIMITIVE_COUNT);
-	
-	return vertex_counts[primitive];
-}
-
 void ROSE__Draw(SDL_GPUBuffer* buffer, const unsigned count, const ROSE_Primitive primitive, SDL_GPUTexture* texture, SDL_GPUSampler* sampler, ROSE_DrawUniforms uniforms)
 {
 	ROSE_ASSERT(buffer != NULL);
 	ROSE_ASSERT(texture != NULL);
 	ROSE_ASSERT(sampler != NULL);
-	ROSE_ASSERT(count % ROSE__PrimitiveVertexCount(primitive) == 0);
 	
 	if (rose__render_pass == NULL) {
 		return;
